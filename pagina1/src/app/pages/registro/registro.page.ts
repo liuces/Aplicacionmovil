@@ -12,6 +12,11 @@ export class RegistroPage implements OnInit {
   contrasena: string = '';
   constructor() { }
 
+  guardarDatos() {
+    localStorage.setItem('usuario', this.usuario);
+    localStorage.setItem('contrasena', this.contrasena);
+  }
+  
   ngOnInit() {
   }
 

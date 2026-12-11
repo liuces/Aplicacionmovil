@@ -12,6 +12,7 @@ export class LoginPage implements OnInit {
   contrasena: string = '';
   constructor() { }
 
+  
   ngOnInit() {
   }
 
