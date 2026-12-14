@@ -16,7 +16,6 @@ describe('LoginPage', () => {
     configurar(LoginPageModule);
     bd = TestBed.inject(ServicioBD);
     nav = TestBed.inject(NavController);
-    vi.spyOn(bd, 'disponible', 'get').mockReturnValue(true);
     vi.spyOn(bd, 'iniciarSesion').mockResolvedValue(true);
     vi.spyOn(nav, 'navigateRoot').mockResolvedValue(true);
     fixture = await crear(LoginPage);
@@ -72,15 +71,5 @@ describe('LoginPage', () => {
 
     expect(component.error()).toContain('No se pudo abrir la base de datos');
     expect(component.cargando()).toBe(false);
-  });
-
-  it('avisa que SQLite no está disponible en el navegador', async () => {
-    vi.spyOn(bd, 'disponible', 'get').mockReturnValue(false);
-    component.usuario.set('cliente1');
-    component.contrasena.set('prueba123');
-    await component.iniciarSesion();
-
-    expect(component.error()).toContain('solo funciona en la app Android');
-    expect(bd.iniciarSesion).not.toHaveBeenCalled();
   });
 });

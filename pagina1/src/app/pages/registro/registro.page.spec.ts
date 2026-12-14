@@ -22,7 +22,6 @@ describe('RegistroPage', () => {
     configurar(RegistroPageModule);
     bd = TestBed.inject(ServicioBD);
     nav = TestBed.inject(NavController);
-    vi.spyOn(bd, 'disponible', 'get').mockReturnValue(true);
     vi.spyOn(bd, 'registrar').mockResolvedValue(true);
     vi.spyOn(nav, 'navigateRoot').mockResolvedValue(true);
     fixture = await crear(RegistroPage);

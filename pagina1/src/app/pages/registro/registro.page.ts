@@ -52,9 +52,6 @@ export class RegistroPage {
     if (this.contrasena() !== this.confirmacion()) {
       return 'Las contraseñas no coinciden.';
     }
-    if (!this.bd.disponible) {
-      return 'SQLite solo funciona en la app Android. Ábrela en el emulador o en tu teléfono.';
-    }
     return '';
   }
 }

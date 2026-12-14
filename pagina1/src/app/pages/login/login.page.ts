@@ -25,10 +25,6 @@ export class LoginPage {
       this.error.set('Escribe tu usuario y contraseña.');
       return;
     }
-    if (!this.bd.disponible) {
-      this.error.set('SQLite solo funciona en la app Android. Ábrela en el emulador o en tu teléfono.');
-      return;
-    }
 
     this.error.set('');
     this.cargando.set(true);

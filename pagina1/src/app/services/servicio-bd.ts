@@ -20,11 +20,6 @@ export class ServicioBD {
 
   // ---------- Conexión ----------
 
-  /** SQLite es un plugin nativo: solo existe dentro de la app Android. */
-  get disponible(): boolean {
-    return this.platform.is('hybrid');
-  }
-
   private abrir(): Promise<SQLiteObject> {
     this.conexion ??= this.crearBD().catch((error) => {
       this.conexion = undefined; // permite reintentar

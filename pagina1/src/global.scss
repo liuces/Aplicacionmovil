@@ -110,3 +110,9 @@ ion-toolbar ion-button ion-badge {
   right: 0;
   font-size: 0.65rem;
 }
+
+// En iPhone los campos no traen borde ni margen interior: se separa el texto del borde blanco
+.ios ion-input[fill='outline'] {
+  --padding-start: 12px;
+  --padding-end: 12px;
+}

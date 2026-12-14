@@ -55,21 +55,25 @@ export class DuocEats {
   }
 }
 
+/** Los servicios de internet se simulan para que las pruebas no dependan de la conexión. */
+export async function simularInternet(page: Page) {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (ruta) => ruta.abort());
+  await page.route('https://www.openstreetmap.org/**', (ruta) =>
+    ruta.fulfill({ contentType: 'text/html', body: '<p>Mapa de prueba</p>' }),
+  );
+  await page.route('https://nominatim.openstreetmap.org/**', (ruta) =>
+    ruta.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { address: { road: 'Calle Falsa', house_number: '123', city: 'Santiago' } },
+    }),
+  );
+}
+
 /** Cada prueba empieza con la app recién instalada: base de datos vacía y en el login. */
 export const test = base.extend<{ app: DuocEats }>({
   app: async ({ page }, use) => {
     await page.addInitScript({ content: scriptSqlite });
-    // Los servicios de internet se simulan para que las pruebas no dependan de la conexión
-    await page.route(/fonts\.(googleapis|gstatic)\.com/, (ruta) => ruta.abort());
-    await page.route('https://www.openstreetmap.org/**', (ruta) =>
-      ruta.fulfill({ contentType: 'text/html', body: '<p>Mapa de prueba</p>' }),
-    );
-    await page.route('https://nominatim.openstreetmap.org/**', (ruta) =>
-      ruta.fulfill({
-        headers: { 'access-control-allow-origin': '*' },
-        json: { address: { road: 'Calle Falsa', house_number: '123', city: 'Santiago' } },
-      }),
-    );
+    await simularInternet(page);
 
     const app = new DuocEats(page);
     await page.goto('/');

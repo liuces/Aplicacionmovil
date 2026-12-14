@@ -29,12 +29,14 @@
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.0",
     "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.6.0",
     "@capacitor/keyboard": "8.0.6",
     "@capacitor/status-bar": "8.0.4",
     "@ionic/angular": "^9.0.0",
     "cordova-sqlite-storage": "^7.0.0",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",
+    "sql.js": "^1.17.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
@@ -45,10 +47,10 @@
     "@capacitor/cli": "8.6.0",
     "@ionic/angular-toolkit": "^13.0.0",
     "@playwright/test": "^1.66.0",
+    "@types/sql.js": "^1.16.1",
     "angular-eslint": "22.6.0",
     "eslint": "^10.10.0",
     "jsdom": "^30.1.0",
-    "sql.js": "^1.17.0",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.61.0",
     "vitest": "^5.1.0"
