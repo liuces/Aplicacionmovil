@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { sesionGuard } from './guards/sesion.guard';
 
 const routes: Routes = [
   {
@@ -13,6 +14,7 @@ const routes: Routes = [
   },
   {
     path: 'listacomidas',
+    canActivate: [sesionGuard],
     loadChildren: () => import('./pages/listacomidas/listacomidas.module').then( m => m.ListacomidasPageModule)
   },
   {
@@ -25,19 +27,28 @@ const routes: Routes = [
   },
   {
     path: 'gracias',
+    canActivate: [sesionGuard],
     loadChildren: () => import('./pages/gracias/gracias.module').then( m => m.GraciasPageModule)
   },
   {
     path: 'gps',
+    canActivate: [sesionGuard],
     loadChildren: () => import('./pages/gps/gps.module').then( m => m.GpsPageModule)
   },
   {
-    path: 'comida',
+    path: 'comida/:id',
+    canActivate: [sesionGuard],
     loadChildren: () => import('./pages/comida/comida.module').then( m => m.ComidaPageModule)
   },
   {
     path: 'compra',
+    canActivate: [sesionGuard],
     loadChildren: () => import('./pages/compra/compra.module').then( m => m.CompraPageModule)
+  },
+  {
+    path: 'carrito',
+    canActivate: [sesionGuard],
+    loadChildren: () => import('./pages/carrito/carrito.module').then( m => m.CarritoPageModule)
   },
   {
     path: '**',

@@ -7,12 +7,14 @@ import { IonicModule } from '@ionic/angular/lazy';
 import { RegistroPageRoutingModule } from './registro-routing.module';
 
 import { RegistroPage } from './registro.page';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
+    MatProgressSpinnerModule,
     RegistroPageRoutingModule
   ],
   declarations: [RegistroPage]

@@ -1,13 +1,37 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>comida</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listacomidas" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ comida()?.nombre }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/carrito" aria-label="Ver carrito">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        @if (bd.cantidad()) {
+          <ion-badge color="danger">{{ bd.cantidad() }}</ion-badge>
+        }
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">comida</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (comida(); as c) {
+    <ion-img [src]="c.imagen" [alt]="c.nombre"></ion-img>
+    <div class="ion-padding">
+      <h1>{{ c.nombre }}</h1>
+      <p>{{ c.descripcion }}</p>
+      <h2 class="ion-text-center">{{ c.precio | currency: 'CLP' : 'symbol-narrow' : '1.0-0' }}</h2>
+      <ion-button expand="block" fill="outline" [disabled]="ocupado()" (click)="agregar()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Agregar al carrito
+      </ion-button>
+      <ion-button expand="block" [disabled]="ocupado()" (click)="comprar()">Comprar</ion-button>
+    </div>
+  } @else if (noEncontrada()) {
+    <div class="estado-vacio">
+      <p>No encontramos esta comida.</p>
+      <ion-button routerLink="/listacomidas" routerDirection="back">Volver al menú</ion-button>
+    </div>
+  }
 </ion-content>

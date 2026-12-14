@@ -1,14 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { SQLite } from '@awesome-cordova-plugins/sqlite/ngx';
+import { IonicModule } from '@ionic/angular/lazy';
+import { GpsPageModule } from './gps.module';
 import { GpsPage } from './gps.page';
 
 describe('GpsPage', () => {
   let component: GpsPage;
   let fixture: ComponentFixture<GpsPage>;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [IonicModule.forRoot(), GpsPageModule],
+      providers: [provideRouter([]), SQLite],
+    });
     fixture = TestBed.createComponent(GpsPage);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

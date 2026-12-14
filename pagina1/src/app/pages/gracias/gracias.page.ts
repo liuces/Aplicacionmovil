@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ServicioBD } from '../../services/servicio-bd';
 
 @Component({
   selector: 'app-gracias',
@@ -6,11 +7,6 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./gracias.page.scss'],
   standalone: false,
 })
-export class GraciasPage implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() {
-  }
-
+export class GraciasPage {
+  bd = inject(ServicioBD);
 }

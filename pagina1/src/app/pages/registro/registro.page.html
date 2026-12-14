@@ -1,23 +1,42 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="Volver"></ion-back-button>
+    </ion-buttons>
     <ion-title>Nueva cuenta</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">registro</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="panel-formulario">
+    <h1>Registrarse</h1>
+    <ion-card>
+      <ion-card-content>
+        <form (ngSubmit)="registrar()">
+          <ion-input name="usuario" label="Usuario" label-placement="floating" fill="outline"
+            autocomplete="username" autocapitalize="off" [(ngModel)]="usuario"></ion-input>
 
+          <ion-input name="contrasena" type="password" label="Contraseña" label-placement="floating" fill="outline"
+            autocomplete="new-password" [(ngModel)]="contrasena">
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
 
+          <ion-input name="confirmacion" type="password" label="Confirmar contraseña" label-placement="floating"
+            fill="outline" autocomplete="new-password" [(ngModel)]="confirmacion">
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
 
-<ion-input label="Usuario" label-placement="floating" fill="solid" placeholder="Escriba aqui" [(ngModel)]="usuario"></ion-input>
+          @if (error()) {
+            <ion-text color="danger"><p role="alert">{{ error() }}</p></ion-text>
+          }
 
-<br />
+          <ion-button type="submit" expand="block" [disabled]="cargando()">Registrarse</ion-button>
+        </form>
 
-<ion-input label="Contraseña" label-placement="floating" fill="outline" placeholder="Escriba aqui" [(ngModel)]="contrasena"></ion-input>
-
-<ion-button [routerLink]="['/listacomidas']">Registrarse</ion-button>
+        @if (cargando()) {
+          <mat-spinner diameter="36"></mat-spinner>
+        }
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

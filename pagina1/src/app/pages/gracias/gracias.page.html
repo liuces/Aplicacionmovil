@@ -1,15 +1,14 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title></ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Duoc Eats</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">gracias</ion-title>
-    </ion-toolbar>
-  </ion-header>
-    <h1 class="ion-center">Gracias por su compra!</h1>
-    <ion-button [routerLink]="['/listacomidas']">Volver</ion-button>
+<ion-content class="ion-padding">
+  <div class="estado-vacio">
+    <ion-icon name="checkmark-circle-outline" color="success" size="large"></ion-icon>
+    <h1>¡Gracias por su compra!</h1>
+    <p>Enviaremos su pedido a {{ bd.usuario()?.direccion }}</p>
+    <ion-button routerLink="/listacomidas" routerDirection="root">Volver</ion-button>
+  </div>
 </ion-content>

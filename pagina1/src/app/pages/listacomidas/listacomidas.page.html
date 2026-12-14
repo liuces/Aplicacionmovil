@@ -1,46 +1,39 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="primary">
     <ion-title>Inicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/carrito" aria-label="Ver carrito">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        @if (bd.cantidad()) {
+          <ion-badge color="danger">{{ bd.cantidad() }}</ion-badge>
+        }
+      </ion-button>
+      <ion-button (click)="cerrarSesion()" aria-label="Cerrar sesión">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">listacomidas</ion-title>
-    </ion-toolbar>
-  </ion-header>
-<ion-card>
-  <ion-card-content>
-    <ion-list>
-      <ion-item [routerLink]="['/gracias']">
-        <ion-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-        </ion-thumbnail>
-        <ion-label>Hot dog</ion-label>
-      </ion-item>
-
-      <ion-item [routerLink]="['/gracias']">
-        <ion-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-        </ion-thumbnail>
-        <ion-label>Sopa</ion-label>
-      </ion-item>
-
-      <ion-item [routerLink]="['/gracias']">
-        <ion-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-        </ion-thumbnail>
-        <ion-label>Paella</ion-label>
-      </ion-item>
-
+<ion-content>
+  @if (error()) {
+    <div class="estado-vacio">
+      <p>No se pudo cargar el menú.</p>
+      <ion-button (click)="cargar()">Reintentar</ion-button>
+    </div>
+  } @else if (cargando()) {
+    <div class="estado-vacio"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else {
+    <ion-list lines="full">
+      @for (comida of comidas(); track comida.id) {
+        <ion-item button [routerLink]="['/comida', comida.id]">
+          <ion-thumbnail slot="start">
+            <img alt="" [src]="comida.imagen" />
+          </ion-thumbnail>
+          <ion-label>{{ comida.nombre }}</ion-label>
+          <ion-note slot="end" color="dark">{{ comida.precio | currency: 'CLP' : 'symbol-narrow' : '1.0-0' }}</ion-note>
+        </ion-item>
+      }
     </ion-list>
-  </ion-card-content>
-</ion-card>
-
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-  <ion-fab-button>
-    <ion-icon name="add"></ion-icon>
-  </ion-fab-button>
-  </ion-fab>
+  }
 </ion-content>

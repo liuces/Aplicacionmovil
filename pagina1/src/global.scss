@@ -71,4 +71,42 @@ body {
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* La app usa siempre el tema claro, como en el diseño. */
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Formularios de inicio de sesión y registro */
+.panel-formulario {
+  max-width: 420px;
+  margin: 10vh auto 0;
+
+  ion-card {
+    --background: var(--duoc-panel);
+    margin-inline: 0;
+  }
+
+  ion-input {
+    --background: #ffffff;
+    margin-bottom: 16px;
+  }
+
+  mat-spinner {
+    margin: 16px auto;
+  }
+}
+
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70%;
+  text-align: center;
+}
+
+/* Cantidad de productos sobre el icono del carrito */
+ion-toolbar ion-button ion-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.65rem;
+}
