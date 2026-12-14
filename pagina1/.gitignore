@@ -68,3 +68,11 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Resultados de las pruebas E2E
+/e2e/reporte
+/e2e/resultados
+
+# Clave de firma de Android
+*.jks
+*.keystore

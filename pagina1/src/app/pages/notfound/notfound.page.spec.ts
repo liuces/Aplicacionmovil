@@ -1,17 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { configurar, crear, texto } from '../../testing/pagina';
+import { NotfoundPageModule } from './notfound.module';
 import { NotfoundPage } from './notfound.page';
 
 describe('NotfoundPage', () => {
-  let component: NotfoundPage;
-  let fixture: ComponentFixture<NotfoundPage>;
+  it('se crea y muestra el error 404', async () => {
+    configurar(NotfoundPageModule);
+    const fixture = await crear(NotfoundPage);
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(NotfoundPage);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
+    expect(texto(fixture)).toContain('Error 404');
   });
 });

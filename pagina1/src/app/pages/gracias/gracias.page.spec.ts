@@ -1,25 +1,28 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { SQLite } from '@awesome-cordova-plugins/sqlite/ngx';
-import { IonicModule } from '@ionic/angular/lazy';
+import { ServicioBD } from '../../services/servicio-bd';
+import { configurar, crear, enlaces, texto } from '../../testing/pagina';
 import { GraciasPageModule } from './gracias.module';
 import { GraciasPage } from './gracias.page';
 
 describe('GraciasPage', () => {
-  let component: GraciasPage;
   let fixture: ComponentFixture<GraciasPage>;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({
-      imports: [IonicModule.forRoot(), GraciasPageModule],
-      providers: [provideRouter([]), SQLite],
-    });
-    fixture = TestBed.createComponent(GraciasPage);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    configurar(GraciasPageModule);
+    TestBed.inject(ServicioBD).usuario.set({ id: 1, nombre: 'cliente1', direccion: 'Av. Ejemplo 123' });
+    fixture = await crear(GraciasPage);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('agradece la compra', () => {
+    expect(fixture.componentInstance).toBeTruthy();
+    expect(texto(fixture)).toContain('¡Gracias por su compra!');
+  });
+
+  it('indica la dirección de entrega', () => {
+    expect(texto(fixture)).toContain('Enviaremos su pedido a Av. Ejemplo 123');
+  });
+
+  it('tiene un botón para volver al menú', () => {
+    expect(enlaces(fixture)).toEqual(['/listacomidas']);
   });
 });

@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package cl.lucasramirez.duoceats;
 
 import com.getcapacitor.BridgeActivity;
 
