@@ -9,7 +9,7 @@
         xmlns="http://www.w3.org/ns/widgets">
     <name>Duoc Eats</name>
     <description>Aplicación de delivery ficticia con menú de comidas, carrito y dirección por GPS.</description>
-    <author>Lucas Ramirez</author>
+    <author email="luca.ramirezm@duocuc.cl">Lucas Ramirez</author>
     <content src="index.html" />
     <platform name="android">
         <preference name="android-minSdkVersion" value="24" />
